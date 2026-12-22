@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.bytedeco</groupId>
+  <artifactId>gtsam</artifactId>
+  <version>4.2.0-1.5.14</version>
+  <name>JavaCPP Presets for GTSAM</name>
+  <description>Transpiled JavaCPP bindings for GTSAM 4.2.0 (Georgia Tech Smoothing and Mapping) with a committed Linux x86_64 native runtime.</description>
+  <url>https://github.com/mullerhai/gtsam-java</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <gtsam.version>4.2.0</gtsam.version>
+    <javacpp.version>1.5.14</javacpp.version>
+    <javacpp.platform>linux-x86_64</javacpp.platform>
+    <javacpp.platform.library.path>org/bytedeco/gtsam/linux-x86_64</javacpp.platform.library.path>
+    <gtsam.native.lib>${project.basedir}/native/lib/${javacpp.platform}</gtsam.native.lib>
+    <gtsam.linkdir>${project.build.directory}/gtsam-native</gtsam.linkdir>
+    <!-- Set -Dgtsam.skip=true when rebuilding only the Java glue jar. -->
+    <gtsam.skip>false</gtsam.skip>
+    <javacpp.cppbuild.skip>true</javacpp.cppbuild.skip>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.bytedeco</groupId>
+      <artifactId>javacpp</artifactId>
+      <version>${javacpp.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.bytedeco</groupId>
+      <artifactId>javacpp</artifactId>
+      <version>${javacpp.version}</version>
+      <classifier>${javacpp.platform}</classifier>
+    </dependency>
+    <!-- The platform-classified native jar carries libjnigtsam.so,
+         libgtsam.so.4.2.0, libmetis-gtsam.so and the Boost runtime. -->
+    <dependency>
+      <groupId>org.bytedeco</groupId>
+      <artifactId>gtsam</artifactId>
+      <version>${project.version}</version>
+      <classifier>${javacpp.platform}</classifier>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- The JavaCPP parent uses src/main/java for the preset and adds
+         src/gen/java via build-helper-maven-plugin at generate-sources. -->
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.6.1</version>
+        <executions>
+          <execution>
+            <id>add-source</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources>
+                <source>${project.basedir}/src/gen/java</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Stage committed native libraries before the JavaCPP compiler links
+           the JNI shim, and again at prepare-package before assembly. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>stage-committed-native</id>
+            <phase>generate-sources</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <skip>${gtsam.skip}</skip>
+              <executable>/bin/sh</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments>
+                <argument>${project.basedir}/scripts/stage_committed_native.sh</argument>
+                <argument>${gtsam.native.lib}</argument>
+                <argument>${project.build.directory}</argument>
+                <argument>${javacpp.platform}</argument>
+                <argument>generate-sources</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>stage-committed-native-runtime</id>
+            <phase>prepare-package</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <skip>${gtsam.skip}</skip>
+              <executable>/bin/sh</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments>
+                <argument>${project.basedir}/scripts/stage_committed_native.sh</argument>
+                <argument>${gtsam.native.lib}</argument>
+                <argument>${project.build.directory}</argument>
+                <argument>${javacpp.platform}</argument>
+                <argument>prepare-package</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Two artifacts are produced under org.bytedeco:gtsam:4.2.0-1.5.14:
+             default-jar             -> gtsam-4.2.0-1.5.14.jar             (Java glue)
+             javacpp-linux-x86_64    -> gtsam-4.2.0-1.5.14-linux-x86_64.jar (native)
+           The buildResources/linkResources placement keeps the original
+           JavaCPP preset package layout intact. -->
+      <plugin>
+        <groupId>org.bytedeco</groupId>
+        <artifactId>javacpp</artifactId>
+        <version>${javacpp.version}</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <compilerOptions>
+            <compilerOption>-DSHARED_PTR_NAMESPACE=boost</compilerOption>
+            <compilerOption>-DOPTIONAL_NAMESPACE=boost</compilerOption>
+          </compilerOptions>
+          <classPaths>
+            <classPath>${project.build.outputDirectory}</classPath>
+          </classPaths>
+          <includePaths>
+            <includePath>${project.basedir}/src/main/resources/org/bytedeco/gtsam/include/</includePath>
+          </includePaths>
+          <linkPaths>
+            <linkPath>${gtsam.linkdir}/</linkPath>
+          </linkPaths>
+          <preloadPaths>
+            <preloadPath>${gtsam.linkdir}/</preloadPath>
+          </preloadPaths>
+          <buildResources>
+            <buildResource>/${javacpp.platform.library.path}/</buildResource>
+            <buildResource>/org/bytedeco/gtsam/${javacpp.platform}/</buildResource>
+          </buildResources>
+          <includeResources>
+            <includeResource>/${javacpp.platform.library.path}/include/</includeResource>
+            <includeResource>/org/bytedeco/gtsam/include/</includeResource>
+          </includeResources>
+          <linkResources>
+            <linkResource>/${javacpp.platform.library.path}/</linkResource>
+            <linkResource>/org/bytedeco/gtsam/${javacpp.platform}/</linkResource>
+          </linkResources>
+        </configuration>
+        <executions>
+          <execution>
+            <id>javacpp-parser</id>
+            <configuration>
+              <source>1.8</source>
+              <target>1.8</target>
+              <release></release>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <executions>
+          <execution>
+            <id>default-jar</id>
+            <configuration>
+              <excludes>
+                <exclude>org/bytedeco/gtsam/${javacpp.platform}/**</exclude>
+                <exclude>META-INF/native-image/**</exclude>
+              </excludes>
+              <archive>
+                <manifestEntries>
+                  <Implementation-Title>gtsam</Implementation-Title>
+                  <Implementation-Version>${project.version}</Implementation-Version>
+                </manifestEntries>
+              </archive>
+            </configuration>
+          </execution>
+          <execution>
+            <id>javacpp-${javacpp.platform}</id>
+            <phase>package</phase>
+            <goals><goal>jar</goal></goals>
+            <configuration>
+              <classifier>${javacpp.platform}</classifier>
+              <includes>
+                <include>org/bytedeco/gtsam/${javacpp.platform}/**</include>
+                <include>META-INF/native-image/**</include>
+              </includes>
+              <archive>
+                <manifestEntries>
+                  <Implementation-Title>gtsam native (${javacpp.platform})</Implementation-Title>
+                  <Implementation-Version>${project.version}</Implementation-Version>
+                </manifestEntries>
+              </archive>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

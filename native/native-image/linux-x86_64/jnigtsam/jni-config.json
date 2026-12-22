@@ -1,0 +1,582 @@
+[
+  {
+    "name" : "org.bytedeco.gtsam.Base"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.BayesTreeCliqueData"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.BayesTreeCliqueStats"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.BetweenFactorPose2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.CLongVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Cal3_S2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Cauchy"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ConstantBias"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Constrained"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.DCS"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Diagonal"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.DoglegOptimizer"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.DoubleVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.DynamicValuesMismatched"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix2Xi"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix2d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix2f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix3Xi"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix3d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix3f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix4Xi"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix4d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix4f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix6d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrix6f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrixXd"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrixXf"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenMatrixXi"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector2d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector2f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector3d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector3f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector4d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector4f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector6d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVector6f"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVectorXd"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVectorXf"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EigenVectorXi"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EliminationTreeTester"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.EssentialMatrix"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Factor"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Fair"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussNewtonOptimizer"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Gaussian"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianBayesNet"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianBayesTree"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianConditional"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianDensity"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianEliminationTree"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianFactor"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianFactorGraph"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GaussianJunctionTree"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.GemanMcClure"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.HessianFactor"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Huber"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.HybridValues"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.IntVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Isotropic"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.JacobianFactor"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.JointMarginal"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.KeyVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.L2WithDeadZone"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.LevenbergMarquardtOptimizer"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Line3"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.MEstimatorBase"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ManifoldPreintegration"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Marginals"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Matrix3dVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Matrix4dVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.MatrixXdVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NavState"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NoMatchFoundForFixed"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearConjugateGradientOptimizer"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearFactor"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearFactorGraph"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearOptimizer"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearOptimizerMoreOptimizationTest"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.NonlinearOptimizerState"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Null"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Ordering"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Point2Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Point3Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose2Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose3"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose3Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PoseRotationPriorPose2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PoseTranslationPriorPose2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PreintegratedRotation"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PreintegratedRotationParams"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PreintegrationBase"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PreintegrationParams"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.PriorFactorPose2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ReferenceFrameFactorPose3"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.RobustModel"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot2"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot2Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot3"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot3Vector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Scatter"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.SfmData"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.SfmTrack"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.SfmTrack2d"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.StreamedKey"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.StringVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Symbol"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.SymbolGenerator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.SymbolicFactorGraph"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.TangentPreintegration"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.TbbOpenMPMixedScope"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Tukey"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Unit"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Unit3"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ValueAutomaticCasting"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ValueCloneAllocator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Values"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ValuesIncorrectType"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ValuesKeyAlreadyExists"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.ValuesKeyDoesNotExist"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.VariableIndex"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Vector2dVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Vector3dVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.VectorValues"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.VectorXdVector"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Welsch"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.presets.gtsam",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true
+  },
+  {
+    "name" : "org.bytedeco.gtsam.global.gtsam",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true
+  },
+  {
+    "name" : "org.bytedeco.gtsam.key_formatter"
+  },
+  {
+    "name" : "org.bytedeco.javacpp.Pointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "java.lang.String",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.javacpp.Pointer$NativeDeallocator",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.javacpp.Loader",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "java.nio.Buffer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "java.lang.Object",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "java.nio.charset.Charset",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "java.lang.NullPointerException"
+  },
+  {
+    "name" : "java.lang.RuntimeException"
+  },
+  {
+    "name" : "org.bytedeco.javacpp.SizeTPointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.gtsam.CLongVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.javacpp.DoublePointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.gtsam.DoubleVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.javacpp.BytePointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.javacpp.IntPointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.javacpp.FloatPointer",
+    "allDeclaredConstructors" : true,
+    "allPublicConstructors" : true,
+    "allDeclaredMethods" : true,
+    "allPublicMethods" : true,
+    "allDeclaredFields" : true,
+    "allPublicFields" : true,
+    "allDeclaredClasses" : true,
+    "allPublicClasses" : true
+  },
+  {
+    "name" : "org.bytedeco.gtsam.IntVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.KeyVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Matrix3dVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Matrix4dVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.MatrixXdVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Point2Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Point3Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose2Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Pose3Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot2Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Rot3Vector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.StringVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Vector2dVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.Vector3dVector$Iterator"
+  },
+  {
+    "name" : "org.bytedeco.gtsam.VectorXdVector$Iterator"
+  }
+]

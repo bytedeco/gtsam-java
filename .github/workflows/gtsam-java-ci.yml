@@ -1,0 +1,29 @@
+name: gtsam-java-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-stress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Install Java glue and native classifier JARs
+        run: mvn -B install
+
+      - name: Verify two artifacts
+        run: |
+          jar tf "$HOME/.m2/repository/org/bytedeco/gtsam/4.2.0-1.5.14/gtsam-4.2.0-1.5.14.jar" | grep 'org/bytedeco/gtsam/Values.class'
+          jar tf "$HOME/.m2/repository/org/bytedeco/gtsam/4.2.0-1.5.14/gtsam-4.2.0-1.5.14-linux-x86_64.jar" | grep 'org/bytedeco/gtsam/linux-x86_64/libjnigtsam.so'
+
+      - name: Run examples and full-API stress suite
+        run: bash examples/run-stress.sh

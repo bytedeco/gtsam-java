@@ -1,0 +1,16 @@
+{
+  "resources": [
+    {"pattern": "META-INF/.*"},
+    {"pattern": "org/bytedeco/javacpp/properties/.*"},
+    {"pattern": ".*/libjnigtsam.so"},
+    {"pattern": ".*/libgtsam.so"},
+    {"pattern": ".*/libboost_serialization.so"},
+    {"pattern": ".*/libboost_filesystem.so"},
+    {"pattern": ".*/libboost_timer.so"},
+    {"pattern": ".*/libboost_chrono.so"},
+    {"pattern": ".*/libboost_date_time.so"},
+    {"pattern": ".*/libboost_atomic.so"},
+    {"pattern": ".*/libboost_thread.so"},
+    {"pattern": ".*/libboost_container.so"}
+  ]
+}
